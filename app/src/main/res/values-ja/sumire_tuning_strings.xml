@@ -1,0 +1,13 @@
+<resources>
+    <string name="sumire_tuning_title">すみれ入力の調整</string>
+    <string name="sumire_tuning_summary">試し打ちしながら判定とキーサイズを調整</string>
+    <string name="sumire_tuning_description">変更は「保存」するまで、この画面だけに反映されます。感度・判定領域・長押し時間は他のキーボードと共通です。感度の数値が小さいほど短いフリックで反応します。数値をタップすると下のキーボードで編集でき、練習欄をタップすると試し打ちに戻れます。練習用の文字はこの画面内だけに入力されます。アプリ切替など、外部へのキー操作は無効です。</string>
+    <string name="sumire_tuning_practice">下のキーボードで試し打ち</string>
+    <string name="sumire_tuning_save">保存</string>
+    <string name="sumire_tuning_reset">初期値</string>
+    <string name="sumire_tuning_clear">文字消去</string>
+    <string name="sumire_tuning_saved">保存しました</string>
+    <string name="sumire_tuning_width">キーの幅</string>
+    <string name="sumire_tuning_height">キーの高さ</string>
+    <string name="sumire_tuning_threshold">scaledTouchSlop（変更不可）: %1$d px / %2$.1f dp\nフリック判定距離: %3$.1f px / %4$.1f dp</string>
+</resources>

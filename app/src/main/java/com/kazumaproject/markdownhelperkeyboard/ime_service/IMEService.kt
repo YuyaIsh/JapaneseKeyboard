@@ -6106,8 +6106,14 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
         consumePendingGemmaPickedImage()
     }
 
+    private var shakeToHideController: com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeToHideController? = null
+
     override fun onWindowShown() {
         super.onWindowShown()
+        val shakeController = shakeToHideController ?: com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeToHideController(this) {
+            runOnMainThread { requestHideSelf(0) }
+        }.also { shakeToHideController = it }
+        shakeController.show()
         startFoldMonitor()
         window.window?.decorView?.post {
             if (isInputViewShown && isKeyboardFloatingMode == true && splitController == null && floatingKeyboardView?.isShowing != true) {
@@ -6181,6 +6187,7 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
     }
 
     override fun onWindowHidden() {
+        shakeToHideController?.stop()
         if (preservingFoldConfiguration) { super.onWindowHidden(); return }
         if (activeFoldLayout != null) finishFoldSideComposition()
         stopSplitKeyboard()
@@ -6197,6 +6204,8 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
     }
 
     override fun onDestroy() {
+        shakeToHideController?.stop()
+        shakeToHideController = null
         com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState.stopObserving(this, foldSizePostureListener)
         foldSizePostureListener = null
         foldMonitor?.stop()

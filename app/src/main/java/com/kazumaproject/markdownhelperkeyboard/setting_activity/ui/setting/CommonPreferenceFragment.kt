@@ -89,6 +89,9 @@ open class CommonPreferenceFragment : PreferenceFragmentCompat() {
     @Inject
     lateinit var appPreference: AppPreference
 
+    private var shakeTestMonitor: com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor? = null
+    private var shakeTestDialog: androidx.appcompat.app.AlertDialog? = null
+
     private var count = 0
 
     private val exportLauncher =
@@ -386,6 +389,8 @@ open class CommonPreferenceFragment : PreferenceFragmentCompat() {
         val guidePreferences = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext())
         val guideSettings = com.kazumaproject.markdownhelperkeyboard.ime_service.composing_guide.ComposingGuideSettings(guidePreferences)
         setPreferencesFromResource(preferencesXmlRes, rootKey)
+        setupShakePreferences()
+
         fun updateGuideModeEnabled(text: Boolean = guideSettings.textEnabled, candidates: Boolean = guideSettings.enabled) {
             findPreference<ListPreference>("composing_guide_display_mode")?.isEnabled = text && candidates
         }
@@ -1051,6 +1056,49 @@ open class CommonPreferenceFragment : PreferenceFragmentCompat() {
             AppVariantConfig.hasZenz
         findPreference<Preference>("setting_route_gemma_preferences")?.isVisible =
             AppVariantConfig.hasGemma
+    }
+
+    private fun setupShakePreferences() {
+        val testPreference = findPreference<Preference>("shake_to_hide_test") ?: return
+        val preferences = androidx.preference.PreferenceManager.getDefaultSharedPreferences(requireContext())
+        val supported = com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor(
+            requireContext(), { 12 }, {}
+        ).supported
+        if (!supported) {
+            testPreference.summary = getString(R.string.shake_to_hide_unavailable)
+            testPreference.isEnabled = false
+            findPreference<Preference>("shake_to_hide_enabled")?.isEnabled = false
+            findPreference<Preference>("shake_to_hide_threshold")?.isEnabled = false
+        }
+        testPreference.setOnPreferenceClickListener {
+            shakeTestMonitor?.stop()
+            val dialog = MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.shake_to_hide_test)
+                .setMessage(R.string.shake_to_hide_test_waiting)
+                .setPositiveButton(android.R.string.ok, null)
+                .create()
+            val monitor = com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor(
+                requireContext(), {
+                    com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeSettings.threshold(preferences)
+                }
+            ) { dialog.setMessage(getString(R.string.shake_to_hide_detected)) }
+            shakeTestDialog = dialog
+            shakeTestMonitor = monitor
+            dialog.setOnDismissListener {
+                monitor.stop()
+                shakeTestMonitor = null
+                shakeTestDialog = null
+            }
+            dialog.show()
+            if (!monitor.start()) dialog.setMessage(getString(R.string.shake_to_hide_unavailable))
+            true
+        }
+    }
+
+    override fun onPause() {
+        shakeTestMonitor?.stop()
+        shakeTestDialog?.dismiss()
+        super.onPause()
     }
 
     override fun onResume() {

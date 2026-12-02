@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="8dp">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:id="@+id/tuningControls" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+    </ScrollView>
+    <EditText android:id="@+id/practiceText" android:layout_width="match_parent"
+        android:layout_height="48dp" android:hint="@string/sumire_tuning_practice"
+        android:inputType="textMultiLine|textNoSuggestions" android:importantForAutofill="no"
+        android:saveEnabled="false" android:maxLines="2" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@+id/saveTuning" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="@string/sumire_tuning_save" />
+        <Button android:id="@+id/resetTuning" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="@string/sumire_tuning_reset" />
+        <Button android:id="@+id/clearPractice" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="@string/sumire_tuning_clear" />
+    </LinearLayout>
+    <com.kazumaproject.custom_keyboard.view.FlickKeyboardView android:id="@+id/practiceKeyboard"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

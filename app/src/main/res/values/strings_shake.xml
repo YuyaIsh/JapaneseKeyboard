@@ -1,0 +1,9 @@
+<resources>
+    <string name="shake_to_hide_title">Shake to hide keyboard</string>
+    <string name="shake_to_hide_summary">Hide the keyboard by shaking the device. Only active while the keyboard is visible.</string>
+    <string name="shake_to_hide_threshold">Acceleration threshold (m/s² above gravity)</string>
+    <string name="shake_to_hide_test">Test shake detection</string>
+    <string name="shake_to_hide_test_waiting">Shake the device to test the current threshold. This test only updates this indicator.</string>
+    <string name="shake_to_hide_detected">Shake detected</string>
+    <string name="shake_to_hide_unavailable">Accelerometer unavailable on this device.</string>
+</resources>
