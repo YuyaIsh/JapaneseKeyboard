@@ -2075,7 +2075,7 @@ class QWERTYKeyboardView @JvmOverloads constructor(
         binding.apply {
             keyReturn.text = state.enterKeyText
             keySpace.text = state.spaceKeyText
-            switchRomajiEnglish.isVisible = state.showRomajiEnglishSwitchKey
+            switchRomajiEnglish.isVisible = false
         }
 
         // Floating PopupWindow の detach 中は collector が止まっているため、
@@ -2088,7 +2088,7 @@ class QWERTYKeyboardView @JvmOverloads constructor(
         binding.apply {
             keyReturn.text = state.enterKeyText
             keySpace.text = state.spaceKeyText
-            switchRomajiEnglish.isVisible = state.showRomajiEnglishSwitchKey
+            switchRomajiEnglish.isVisible = false
         }
         refreshSpecialKeyIconSizesWhenLaidOut()
     }
@@ -3004,8 +3004,10 @@ class QWERTYKeyboardView @JvmOverloads constructor(
         binding.keyTouten.isVisible = showKutouten
     }
 
+    // Keep this key hidden even when legacy Fold/render callers request it.
+    @Suppress("UNUSED_PARAMETER")
     fun setRomajiEnglishSwitchKeyVisibility(showRomajiEnglishKey: Boolean) {
-        binding.switchRomajiEnglish.isVisible = showRomajiEnglishKey
+        binding.switchRomajiEnglish.isVisible = false
     }
 
     fun setRomajiEnglishSwitchKeyTextWithStyle(showRomajiEnglishKey: Boolean) {
@@ -3117,7 +3119,7 @@ class QWERTYKeyboardView @JvmOverloads constructor(
     }
 
     fun updateSwitchRomajiEnglishState(state: Boolean) {
-        binding.switchRomajiEnglish.isVisible = state
+        setRomajiEnglishSwitchKeyVisibility(state)
     }
 
     fun updateSymbolKeymapState(state: Boolean) {
