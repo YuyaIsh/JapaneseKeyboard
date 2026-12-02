@@ -1,0 +1,21 @@
+
+com.kazumaproject.markdownhelperkeyboard.setting_activity.SumireInputTuningInstrumentedTest:
+Error in shakeSettingsAndLocalIndicator(com.kazumaproject.markdownhelperkeyboard.setting_activity.SumireInputTuningInstrumentedTest):
+java.lang.AssertionError: Emulator acceleration must update only the local indicator
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.kazumaproject.markdownhelperkeyboard.setting_activity.SumireInputTuningInstrumentedTest.shakeSettingsAndLocalIndicator(SumireInputTuningInstrumentedTest.kt:166)
+
+
+Time: 25.757
+There was 1 failure:
+1) shakeSettingsAndLocalIndicator(com.kazumaproject.markdownhelperkeyboard.setting_activity.SumireInputTuningInstrumentedTest)
+java.lang.AssertionError: Emulator acceleration must update only the local indicator
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.kazumaproject.markdownhelperkeyboard.setting_activity.SumireInputTuningInstrumentedTest.shakeSettingsAndLocalIndicator(SumireInputTuningInstrumentedTest.kt:166)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

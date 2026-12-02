@@ -1,0 +1,8 @@
+
+com.kazumaproject.markdownhelperkeyboard.setting_activity.SumireInputTuningInstrumentedTest:.
+
+Time: 7.676
+
+OK (1 test)
+
+
