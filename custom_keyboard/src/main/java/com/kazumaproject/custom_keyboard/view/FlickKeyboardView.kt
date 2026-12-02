@@ -2335,10 +2335,6 @@ class FlickKeyboardView @JvmOverloads constructor(
                                         return
                                     }
                                     val currentAction = currentAction()
-                                    Log.d(
-                                        "FlickKeyboardView KeyType.NORMAL",
-                                        "currentAction: $currentAction"
-                                    )
                                     dispatchCommittedKeyAction(
                                         keyData,
                                         currentAction,
@@ -2407,10 +2403,6 @@ class FlickKeyboardView @JvmOverloads constructor(
                                 second: TfbiFlickDirection
                             ) {
                                 val character = twoStepMap[first]?.get(second) ?: ""
-                                Log.d(
-                                    "FlickKeyboardView KeyType.TWO_STEP_FLICK",
-                                    "$character $first $second"
-                                )
                                 if (character.isNotEmpty()) {
                                     dispatchCommittedKeyAction(
                                         keyData,
@@ -2577,10 +2569,6 @@ class FlickKeyboardView @JvmOverloads constructor(
                                 second: TfbiFlickDirection
                             ) {
                                 val character = twoStepMap[first]?.get(second) ?: ""
-                                Log.d(
-                                    "FlickKeyboardView KeyType.STICKY_TWO_STEP_FLICK",
-                                    "$character $first $second"
-                                )
                                 if (character.isNotEmpty()) {
                                     dispatchCommittedKeyAction(
                                         keyData,
@@ -2643,10 +2631,6 @@ class FlickKeyboardView @JvmOverloads constructor(
                             }
 
                             override fun onFlick(character: String) {
-                                Log.d(
-                                    "FlickKeyboardView KeyType.HIERARCHICAL_FLICK",
-                                    "Char: $character"
-                                )
                                 if (character.isNotEmpty()) {
                                     dispatchCommittedKeyAction(
                                         keyData,

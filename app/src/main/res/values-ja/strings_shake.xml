@@ -1,0 +1,9 @@
+<resources>
+    <string name="shake_to_hide_title">振ってキーボードを閉じる</string>
+    <string name="shake_to_hide_summary">端末を振るとキーボードを閉じます。キーボードの表示中だけ動作します。</string>
+    <string name="shake_to_hide_threshold">加速度のしきい値（重力を除く m/s²）</string>
+    <string name="shake_to_hide_test">振る動作をテスト</string>
+    <string name="shake_to_hide_test_waiting">端末を振って、現在のしきい値を試してください。このテストでは検出表示だけが変わります。</string>
+    <string name="shake_to_hide_detected">振る動作を検出しました</string>
+    <string name="shake_to_hide_unavailable">この端末では加速度センサーを利用できません。</string>
+</resources>

@@ -14,6 +14,11 @@ class SumirePreferenceFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.pref_sumire, rootKey)
 
+        findPreference<Preference>("sumire_input_tuning")?.setOnPreferenceClickListener {
+            navigateSafely(R.id.sumireInputTuningFragment)
+            true
+        }
+
         val sumireKeyboardSizePreference =
             findPreference<Preference>("sumire_keyboard_size_preference")
 

@@ -1,0 +1,13 @@
+<resources>
+    <string name="sumire_tuning_title">Sumire input tuning</string>
+    <string name="sumire_tuning_summary">Adjust recognition and key size while practicing locally</string>
+    <string name="sumire_tuning_description">Changes are previewed here until Save. Sensitivity, detection area and long-press time are shared with other keyboards. Lower sensitivity values recognize shorter flicks. Tap a number to edit it with this keyboard; tap the practice field to resume typing. Practice text stays on this screen; app switching and other external key actions are disabled.</string>
+    <string name="sumire_tuning_practice">Type here with the practice keyboard</string>
+    <string name="sumire_tuning_save">Save</string>
+    <string name="sumire_tuning_reset">Reset</string>
+    <string name="sumire_tuning_clear">Clear text</string>
+    <string name="sumire_tuning_saved">Saved</string>
+    <string name="sumire_tuning_width">Key width</string>
+    <string name="sumire_tuning_height">Key height</string>
+    <string name="sumire_tuning_threshold">scaledTouchSlop (read-only): %1$d px / %2$.1f dp\nEffective flick threshold: %3$.1f px / %4$.1f dp</string>
+</resources>

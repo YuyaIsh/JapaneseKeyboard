@@ -75,4 +75,21 @@
             android:title="@string/inline_suggestion_enabled_title" />
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/shake_to_hide_title">
+        <SwitchPreferenceCompat
+            android:key="shake_to_hide_enabled"
+            android:defaultValue="false"
+            android:title="@string/shake_to_hide_title"
+            android:summary="@string/shake_to_hide_summary" />
+        <SeekBarPreference
+            android:key="shake_to_hide_threshold"
+            android:defaultValue="12"
+            android:max="30"
+            app:min="5"
+            app:showSeekBarValue="true"
+            android:title="@string/shake_to_hide_threshold" />
+        <Preference
+            android:key="shake_to_hide_test"
+            android:title="@string/shake_to_hide_test" />
+    </PreferenceCategory>
 </PreferenceScreen>

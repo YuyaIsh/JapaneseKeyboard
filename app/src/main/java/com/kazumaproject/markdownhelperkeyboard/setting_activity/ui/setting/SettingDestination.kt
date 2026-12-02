@@ -826,6 +826,7 @@ object SettingDestinations {
             "qwerty_button_size_preference" -> R.id.qwertyMarginSettingFragment
             "qwerty_popup_view_style_preference" -> R.id.qwertyPopupStyleSettingFragment
             "qwerty_number_key_flick_setting_preference" -> R.id.qwertyNumberKeyFlickSettingFragment
+            "sumire_input_tuning" -> R.id.sumireInputTuningFragment
             "sumire_keyboard_size_preference" -> R.id.flickKeyboardSizeSettingsFragment
             "custom_keyboard_size_preference" -> R.id.flickKeyboardSizeSettingsFragment
             "flick_keyboard_popup_view_style_preference" -> R.id.flickKeyboardPopupStyleListFragment
