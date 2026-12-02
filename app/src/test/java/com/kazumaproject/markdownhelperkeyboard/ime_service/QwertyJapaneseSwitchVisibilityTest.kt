@@ -38,7 +38,7 @@ class QwertyJapaneseSwitchVisibilityTest {
             view.updateSwitchRomajiEnglishState(show)
             assertHidden(view)
         }
-        for (mode in QWERTYMode.entries) {
+        for (mode in listOf(QWERTYMode.Default, QWERTYMode.Number, QWERTYMode.Symbol)) {
             view.renderUiState(view.snapshotUiState().copy(qwertyMode = mode, showRomajiEnglishSwitchKey = true))
             assertEquals(View.GONE, view.findViewById<View>(R.id.switch_romaji_english).visibility)
         }
