@@ -1,0 +1,11 @@
+<resources>
+    <item type="id" name="tuningSensitivity" />
+    <item type="id" name="tuningShape" />
+    <item type="id" name="tuningDelay" />
+    <item type="id" name="tuningWidth" />
+    <item type="id" name="tuningHeight" />
+    <item type="id" name="tuningSensitivityValue" />
+    <item type="id" name="tuningDelayValue" />
+    <item type="id" name="tuningWidthValue" />
+    <item type="id" name="tuningHeightValue" />
+</resources>

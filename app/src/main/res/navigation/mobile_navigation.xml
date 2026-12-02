@@ -236,6 +236,11 @@
         android:label="@string/qwerty_romaji_category_title" />
 
     <fragment
+        android:id="@+id/sumireInputTuningFragment"
+        android:name="com.kazumaproject.markdownhelperkeyboard.setting_activity.ui.setting.SumireInputTuningFragment"
+        android:label="@string/sumire_tuning_title" />
+
+    <fragment
         android:id="@+id/sumirePreferenceFragment"
         android:name="com.kazumaproject.markdownhelperkeyboard.setting_activity.ui.setting.SumirePreferenceFragment"
         android:label="@string/category_sumire_input_keyboard_title" />
