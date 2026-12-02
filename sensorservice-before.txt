@@ -1,0 +1,278 @@
+Captured at: 09:36:47.459
+Sensor Device:
+Total 13 h/w sensors, 13 running 0 disabled clients:
+0x00000000) active-count = 3; sampling_period(ms) = {200.0, 20.0, 66.7}, selected = 20.00 ms; batching_period(ms) = {2000.0, 0.0, 100.0}, selected = 0.00 ms
+0x0000000b) active-count = 2; sampling_period(ms) = {1.0, 200.0}, selected = 1.00 ms; batching_period(ms) = {0.0, 0.0}, selected = 0.00 ms
+Sensor List:
+0000000000) Goldfish 3-axis Accelerometer | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000050
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, 
+0x00000001) Goldfish 3-axis Gyroscope | The Android Open Source Project | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000050
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, 
+0x00000002) Goldfish 3-axis Magnetic field sensor | The Android Open Source Project | ver: 1 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x00000003) Goldfish Orientation sensor | The Android Open Source Project | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x00000004) Goldfish Ambient Temperature sensor | The Android Open Source Project | ver: 1 | type: android.sensor.ambient_temperature(13) | perm: n/a | flags: 0x00000012
+	on-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, 
+0x00000005) Goldfish Proximity sensor | The Android Open Source Project | ver: 1 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000013
+	on-change | maxDelay=0us | minDelay=0us | no batching | wakeUp | data-injection, 
+0x00000006) Goldfish Light sensor     | The Android Open Source Project | ver: 1 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000012
+	on-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, 
+0x00000007) Goldfish Pressure sensor  | The Android Open Source Project | ver: 1 | type: android.sensor.pressure(6) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x00000008) Goldfish Humidity sensor  | The Android Open Source Project | ver: 1 | type: android.sensor.relative_humidity(12) | perm: n/a | flags: 0x00000012
+	on-change | maxDelay=0us | minDelay=0us | no batching | non-wakeUp | data-injection, 
+0x00000009) Goldfish 3-axis Magnetic field sensor (uncalibrated) | The Android Open Source Project | ver: 1 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x0000000a) Goldfish 3-axis Gyroscope (uncalibrated) | The Android Open Source Project | ver: 1 | type: android.sensor.gyroscope_uncalibrated(16) | perm: n/a | flags: 0x00000010
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, 
+0x0000000b) Goldfish hinge sensor0 (in degrees) | The Android Open Source Project | ver: 1 | type: android.sensor.hinge_angle(36) | perm: n/a | flags: 0x00000013
+	on-change | maxDelay=0us | minDelay=0us | no batching | wakeUp | data-injection, 
+0x00000011) Goldfish 3-axis Accelerometer Uncalibrated | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000050
+	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, 
+0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 2.5e-06, 3.125e-06, 3.12492e-06, 1 > (1), b=< -1.82384e-23, 9.11317e-24, 8.33201e-18 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 3.97747e-06, 4.41967e-07, -0.707101, 0.707112 > (1), b=< 0, 0, 0 >
+geomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+Recent Sensor events:
+Rotation Vector Sensor: last 10 events
+	 1 (ts=154.611175000, wall=09:25:28.128) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 2 (ts=154.631175000, wall=09:25:28.147) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 3 (ts=154.651175000, wall=09:25:28.169) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 4 (ts=154.671175000, wall=09:25:28.189) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 5 (ts=154.691175000, wall=09:25:28.208) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 6 (ts=154.711175000, wall=09:25:28.229) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 7 (ts=154.731175000, wall=09:25:28.248) 0.68, 0.00, 0.00, 0.74, 0.00, 
+	 8 (ts=364.598752000, wall=09:28:58.117) 0.00, 0.00, 0.00, 1.00, 0.00, 
+	 9 (ts=364.618752000, wall=09:28:58.135) 0.00, 0.00, 0.00, 1.00, 0.00, 
+	10 (ts=624.460050000, wall=09:33:17.976) 0.00, 0.00, 0.00, 1.00, 0.00, 
+Goldfish hinge sensor0 (in degrees): last 2 events
+	 1 (ts=18.967143600, wall=09:23:12.490) -1000000015047466219876688855040.00, 
+	 2 (ts=19.968865500, wall=09:23:13.485) 180.00, 
+Goldfish 3-axis Gyroscope (uncalibrated): last 10 events
+	 1 (ts=624.452927900, wall=09:33:17.969) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
+	 2 (ts=624.457927900, wall=09:33:17.976) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
+	 3 (ts=624.462927900, wall=09:33:17.980) 0.00, 0.00, 0.00, -0.00, 0.00, 0.00, 
+	 4 (ts=624.467927900, wall=09:33:17.987) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, 
+	 5 (ts=765.386995500, wall=09:35:38.904) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
+	 6 (ts=765.391995500, wall=09:35:38.909) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
+	 7 (ts=765.396995500, wall=09:35:38.913) 0.00, 0.00, 0.00, 0.00, 0.00, -0.00, 
+	 8 (ts=765.401995500, wall=09:35:38.919) 0.00, 0.00, 0.00, 0.00, 0.00, -0.00, 
+	 9 (ts=765.406995500, wall=09:35:38.924) 0.00, 0.00, 0.00, 0.00, -0.00, 0.00, 
+	10 (ts=765.411995500, wall=09:35:38.931) 0.00, 0.00, 0.00, 0.00, -0.00, 0.00, 
+Goldfish Pressure sensor: last 10 events
+	 1 (ts=765.595184100, wall=09:35:39.112) 1013.25, 0.00, 0.00, 
+	 2 (ts=765.695184100, wall=09:35:39.213) 1013.25, 0.00, 0.00, 
+	 3 (ts=765.795184100, wall=09:35:39.312) 1013.25, 0.00, 0.00, 
+	 4 (ts=765.895184100, wall=09:35:39.413) 1013.25, 0.00, 0.00, 
+	 5 (ts=765.995184100, wall=09:35:39.513) 1013.25, 0.00, 0.00, 
+	 6 (ts=766.095184100, wall=09:35:39.612) 1013.25, 0.00, 0.00, 
+	 7 (ts=766.195184100, wall=09:35:39.712) 1013.25, 0.00, 0.00, 
+	 8 (ts=766.295184100, wall=09:35:39.812) 1013.25, 0.00, 0.00, 
+	 9 (ts=766.395184100, wall=09:35:39.912) 1013.25, 0.00, 0.00, 
+	10 (ts=766.495184100, wall=09:35:40.012) 1013.25, 0.00, 0.00, 
+Linear Acceleration Sensor: last 10 events
+	 1 (ts=154.651175000, wall=09:25:28.169) -0.00, 0.00, 0.00, 
+	 2 (ts=154.671175000, wall=09:25:28.189) -0.00, 0.00, 0.00, 
+	 3 (ts=154.691175000, wall=09:25:28.208) -0.00, 0.00, 0.00, 
+	 4 (ts=154.711175000, wall=09:25:28.229) -0.00, 0.00, 0.00, 
+	 5 (ts=154.731175000, wall=09:25:28.248) -0.00, 0.00, 0.00, 
+	 6 (ts=364.578752000, wall=09:28:58.100) 0.00, 0.00, -0.00, 
+	 7 (ts=364.598752000, wall=09:28:58.117) 0.00, -0.00, -0.00, 
+	 8 (ts=364.618752000, wall=09:28:58.135) 0.00, -0.00, -0.00, 
+	 9 (ts=624.460050000, wall=09:33:17.976) 0.00, 0.00, -0.00, 
+	10 (ts=765.393952000, wall=09:35:38.911) 0.00, 0.00, -0.01, 
+Goldfish 3-axis Magnetic field sensor: last 10 events
+	 1 (ts=364.580494500, wall=09:28:58.100) 0.00, 9.88, -47.75, 
+	 2 (ts=364.590494500, wall=09:28:58.107) 0.00, 9.88, -47.75, 
+	 3 (ts=364.600494500, wall=09:28:58.118) 0.00, 9.88, -47.75, 
+	 4 (ts=364.610494500, wall=09:28:58.127) 0.00, 9.88, -47.75, 
+	 5 (ts=364.620494500, wall=09:28:58.138) 0.00, 9.88, -47.75, 
+	 6 (ts=624.450370900, wall=09:33:17.967) 0.00, 9.88, -47.75, 
+	 7 (ts=624.460370900, wall=09:33:17.976) 0.00, 9.88, -47.75, 
+	 8 (ts=624.470370900, wall=09:33:17.987) 0.00, 9.88, -47.75, 
+	 9 (ts=765.394739700, wall=09:35:38.911) 0.00, 9.88, -47.75, 
+	10 (ts=765.404739700, wall=09:35:38.922) 0.00, 9.88, -47.75, 
+Goldfish 3-axis Accelerometer: last 50 events
+	 1 (ts=831.747617000, wall=09:36:45.265) 0.00, 0.00, 9.80, 
+	 2 (ts=831.814284000, wall=09:36:45.332) 0.00, 0.00, 9.80, 
+	 3 (ts=831.880951000, wall=09:36:45.405) 0.00, 0.00, 9.80, 
+	 4 (ts=831.947618000, wall=09:36:45.475) 0.00, 0.00, 9.80, 
+	 5 (ts=832.014285000, wall=09:36:45.531) 0.00, 0.00, 9.80, 
+	 6 (ts=832.080952000, wall=09:36:45.609) 0.00, 0.00, 9.80, 
+	 7 (ts=832.147619000, wall=09:36:45.666) 0.00, 0.00, 9.80, 
+	 8 (ts=832.214286000, wall=09:36:45.731) 0.00, 0.00, 9.80, 
+	 9 (ts=832.280953000, wall=09:36:45.807) 0.00, 0.00, 9.80, 
+	10 (ts=832.347620000, wall=09:36:45.872) 0.00, 0.00, 9.80, 
+	11 (ts=832.414287000, wall=09:36:45.932) 0.00, 0.00, 9.80, 
+	12 (ts=832.480954000, wall=09:36:45.999) 0.00, 0.00, 9.80, 
+	13 (ts=832.547621000, wall=09:36:46.065) 0.00, 0.00, 9.80, 
+	14 (ts=832.614288000, wall=09:36:46.132) 0.00, 0.00, 9.80, 
+	15 (ts=832.680955000, wall=09:36:46.197) 0.00, 0.00, 9.80, 
+	16 (ts=832.747622000, wall=09:36:46.264) 0.00, 0.00, 9.80, 
+	17 (ts=832.814289000, wall=09:36:46.332) 0.00, 0.00, 9.80, 
+	18 (ts=832.880956000, wall=09:36:46.398) 0.00, 0.00, 9.80, 
+	19 (ts=832.947623000, wall=09:36:46.465) 0.00, 0.00, 9.80, 
+	20 (ts=833.014290000, wall=09:36:46.531) 0.00, 0.00, 9.80, 
+	21 (ts=833.080957000, wall=09:36:46.597) 0.00, 0.00, 9.80, 
+	22 (ts=833.147624000, wall=09:36:46.665) 0.00, 0.00, 9.80, 
+	23 (ts=833.214291000, wall=09:36:46.737) 0.00, 0.00, 9.80, 
+	24 (ts=833.280958000, wall=09:36:46.797) 0.00, 0.00, 9.80, 
+	25 (ts=833.347625000, wall=09:36:46.865) 0.00, 0.00, 9.80, 
+	26 (ts=833.414292000, wall=09:36:46.932) 0.00, 0.00, 9.80, 
+	27 (ts=833.480959000, wall=09:36:46.997) 0.00, 0.00, 9.80, 
+	28 (ts=833.500959000, wall=09:36:47.018) 0.00, 0.00, 9.80, 
+	29 (ts=833.520959000, wall=09:36:47.039) 0.00, 0.00, 9.80, 
+	30 (ts=833.540959000, wall=09:36:47.058) 0.00, 0.00, 9.80, 
+	31 (ts=833.560959000, wall=09:36:47.078) 0.00, 0.00, 9.80, 
+	32 (ts=833.580959000, wall=09:36:47.098) 0.00, 0.00, 9.80, 
+	33 (ts=833.600959000, wall=09:36:47.122) 0.00, 0.00, 9.80, 
+	34 (ts=833.620959000, wall=09:36:47.139) 0.00, 0.00, 9.80, 
+	35 (ts=833.640959000, wall=09:36:47.166) 0.00, 0.00, 9.80, 
+	36 (ts=833.660959000, wall=09:36:47.179) 0.00, 0.00, 9.80, 
+	37 (ts=833.680959000, wall=09:36:47.198) 0.00, 0.00, 9.80, 
+	38 (ts=833.700959000, wall=09:36:47.217) 0.00, 0.00, 9.80, 
+	39 (ts=833.720959000, wall=09:36:47.238) 0.00, 0.00, 9.80, 
+	40 (ts=833.740959000, wall=09:36:47.270) 0.00, 0.00, 9.80, 
+	41 (ts=833.760959000, wall=09:36:47.282) 0.00, 0.00, 9.80, 
+	42 (ts=833.780959000, wall=09:36:47.298) 0.00, 0.00, 9.80, 
+	43 (ts=833.800959000, wall=09:36:47.318) 0.00, 0.00, 9.80, 
+	44 (ts=833.820959000, wall=09:36:47.343) 0.00, 0.00, 9.80, 
+	45 (ts=833.840959000, wall=09:36:47.357) 0.00, 0.00, 9.80, 
+	46 (ts=833.860959000, wall=09:36:47.378) 0.00, 0.00, 9.80, 
+	47 (ts=833.880959000, wall=09:36:47.397) 0.00, 0.00, 9.80, 
+	48 (ts=833.900959000, wall=09:36:47.422) 0.00, 0.00, 9.80, 
+	49 (ts=833.920959000, wall=09:36:47.441) 0.00, 0.00, 9.80, 
+	50 (ts=833.940959000, wall=09:36:47.458) 0.00, 0.00, 9.80, 
+Active sensors:
+Goldfish 3-axis Accelerometer (handle=0x00000000, connections=3)
+Goldfish hinge sensor0 (in degrees) (handle=0x0000000b, connections=2)
+Socket Buffer size = 39 events
+WakeLock Status: not held 
+Mode : NORMAL
+Sensor Privacy: disabled
+5 active connections
+Connection Number: 0 
+	Operating Mode: NORMAL
+	 com.android.server.policy.DeviceStateProviderImpl | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0
+	 Goldfish hinge sensor0 (in degrees) 0x0000000b | status: active | pending flush events 0 
+Connection Number: 1 
+	Operating Mode: NORMAL
+	 com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState | WakeLockRefCount 0 | uid 10211 | cache size 0 | max cache size 0
+	 Goldfish hinge sensor0 (in degrees) 0x0000000b | status: active | pending flush events 0 
+Connection Number: 2 
+	Operating Mode: NORMAL
+	 com.android.server.power.FaceDownDetector | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 984
+	 Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 
+Connection Number: 3 
+	Operating Mode: NORMAL
+	 com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor | WakeLockRefCount 0 | uid 10211 | cache size 0 | max cache size 0
+	 Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 
+Connection Number: 4 
+	Operating Mode: NORMAL
+	 com.android.server.wm.WindowOrientationListener$AccelSensorJudge | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0
+	 Goldfish 3-axis Accelerometer 0x00000000 | status: active | pending flush events 0 
+0 direct connections
+Previous Registrations:
+09:36:46 + 0x00000000 pid= 4664 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor samplingPeriod=20000us batchingPeriod=0us
+09:36:44 + 0x0000000b pid= 4664 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState samplingPeriod=200000us batchingPeriod=0us
+09:35:40 - 0x00000007 pid= 1065 uid=10143 package=com.google.android.location.fused.PressureProvider
+09:35:38 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:35:38 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:35:38 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:35:38 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:35:38 + 0x00000007 pid= 1065 uid=10143 package=com.google.android.location.fused.PressureProvider samplingPeriod=100000us batchingPeriod=0us
+09:34:23 - 0x0000000b pid= 4568 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState
+09:34:22 - 0x00000000 pid= 4568 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor
+09:34:02 + 0x00000000 pid= 4568 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor samplingPeriod=20000us batchingPeriod=0us
+09:33:59 + 0x0000000b pid= 4568 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState samplingPeriod=200000us batchingPeriod=0us
+09:33:29 - 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner
+09:33:26 + 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+09:33:21 - 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner
+09:33:17 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:33:17 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:33:17 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:33:17 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:33:17 + 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+09:32:37 - 0x0000000b pid= 4422 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState
+09:32:36 + 0x0000000b pid= 4422 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState samplingPeriod=200000us batchingPeriod=0us
+09:32:36 - 0x0000000b pid= 4422 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState
+09:32:31 + 0x0000000b pid= 4422 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState samplingPeriod=200000us batchingPeriod=0us
+09:28:58 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:28:58 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:28:58 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:28:58 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:28:52 - 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner
+09:28:48 + 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+09:28:43 - 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner
+09:28:40 + 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+09:28:37 + 0x0000000b pid= 3953 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState samplingPeriod=200000us batchingPeriod=0us
+09:27:40 - 0x0000000b pid= 3766 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState
+09:27:39 - 0x00000000 pid= 3766 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor
+09:27:18 + 0x00000000 pid= 3766 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.ime_service.shake.ShakeMonitor samplingPeriod=20000us batchingPeriod=0us
+09:27:17 + 0x0000000b pid= 3766 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState samplingPeriod=200000us batchingPeriod=0us
+09:27:15 - 0x0000000b pid= 3766 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState
+09:27:02 + 0x0000000b pid= 3766 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState samplingPeriod=200000us batchingPeriod=0us
+09:26:54 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:26:54 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:26:54 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:26:54 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:25:28 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:25:28 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:25:27 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:25:27 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:25:16 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:25:16 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:25:16 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:25:16 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:25:01 - 0x0000000b pid= 3559 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState
+09:24:58 + 0x0000000b pid= 3559 uid=10211 package=com.kazumaproject.markdownhelperkeyboard.setting_activity.KeyboardLayoutState samplingPeriod=200000us batchingPeriod=0us
+09:24:49 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:49 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:49 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:49 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:39 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:39 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:39 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:39 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:35 - 0x00000007 pid= 1065 uid=10143 package=com.google.android.location.fused.PressureProvider
+09:24:34 - 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.fused.StepDetector
+09:24:31 + 0x00000007 pid= 1065 uid=10143 package=com.google.android.location.fused.PressureProvider samplingPeriod=100000us batchingPeriod=0us
+09:24:31 + 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.fused.StepDetector samplingPeriod=20000us batchingPeriod=0us
+09:24:30 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:30 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:27 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:27 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:25 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:25 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:25 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:25 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:21 - 0x00000007 pid= 1065 uid=10143 package=com.google.android.location.fused.PressureProvider
+09:24:20 - 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:20 - 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b
+09:24:18 + 0x00000007 pid= 1065 uid=10143 package=com.google.android.location.fused.PressureProvider samplingPeriod=100000us batchingPeriod=0us
+09:24:16 + 0x5f726f76 pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:16 + 0x5f6c696e pid= 2014 uid=10143 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+09:24:14 - 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner
+09:24:10 + 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+09:24:05 - 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner
+09:24:01 + 0x00000000 pid= 1065 uid=10143 package=com.google.android.location.collectionlib.SensorScanner samplingPeriod=20000us batchingPeriod=0us
+09:23:25 + 0x00000000 pid=  556 uid= 1000 package=com.android.server.wm.WindowOrientationListener$AccelSensorJudge samplingPeriod=66667us batchingPeriod=100000us
+09:23:15 + 0x00000000 pid=  556 uid= 1000 package=com.android.server.power.FaceDownDetector samplingPeriod=200000us batchingPeriod=2000000us
+09:23:12 + 0x0000000b pid=  556 uid= 1000 package=com.android.server.policy.DeviceStateProviderImpl samplingPeriod=0us batchingPeriod=0us
