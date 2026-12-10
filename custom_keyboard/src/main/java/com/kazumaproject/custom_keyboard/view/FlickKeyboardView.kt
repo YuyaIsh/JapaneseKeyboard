@@ -3073,9 +3073,13 @@ class FlickKeyboardView @JvmOverloads constructor(
                 }
 
                 MotionEvent.ACTION_MOVE -> {
+                    val cursorPointerIndex = motionTargets.keys.firstOrNull()
+                        ?.let(event::findPointerIndex) ?: 0
+                    if (cursorPointerIndex == -1) return true
+
                     val threshold = 30f
-                    val currentX = event.x
-                    val currentY = event.y
+                    val currentX = event.getX(cursorPointerIndex)
+                    val currentY = event.getY(cursorPointerIndex)
 
                     val dx = currentX - cursorInitialX
                     val dy = currentY - cursorInitialY
@@ -3096,12 +3100,17 @@ class FlickKeyboardView @JvmOverloads constructor(
                     return true
                 }
 
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                MotionEvent.ACTION_POINTER_DOWN -> return true
+
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (action == MotionEvent.ACTION_POINTER_UP && pointerId !in motionTargets) {
+                        return true
+                    }
                     val actionToDispatch =
-                        if (event.actionMasked == MotionEvent.ACTION_UP) {
-                            MotionEvent.ACTION_UP
-                        } else {
+                        if (action == MotionEvent.ACTION_CANCEL) {
                             MotionEvent.ACTION_CANCEL
+                        } else {
+                            MotionEvent.ACTION_UP
                         }
 
                     dispatchEndEventToTrackedTargets(event, actionToDispatch)
@@ -3122,17 +3131,11 @@ class FlickKeyboardView @JvmOverloads constructor(
             }
         }
 
-        // Cursor mode is enabled by a long-press callback during the same touch stream.
-        // Keep its origin current before that transition; no second ACTION_DOWN arrives.
-        if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN ||
-            action == MotionEvent.ACTION_MOVE
-        ) {
-            cursorInitialX = event.getX(pointerIndex)
-            cursorInitialY = event.getY(pointerIndex)
-        }
-
         when (action) {
             MotionEvent.ACTION_DOWN -> {
+                // A long-press callback can enable cursor mode without another DOWN.
+                cursorInitialX = event.x
+                cursorInitialY = event.y
                 motionTargets.clear()
                 pointerDownTime.clear()
 
@@ -3218,6 +3221,8 @@ class FlickKeyboardView @JvmOverloads constructor(
 
                 targetView?.let { target ->
                     motionTargets[newPointerId] = target
+                    cursorInitialX = event.getX(pointerIndex)
+                    cursorInitialY = event.getY(pointerIndex)
                     dispatchPointerEvent(
                         source = event,
                         pointerIndex = pointerIndex,
@@ -3236,6 +3241,8 @@ class FlickKeyboardView @JvmOverloads constructor(
                     val downTime = pointerDownTime[pId]
 
                     if (target != null && downTime != null) {
+                        cursorInitialX = event.getX(i)
+                        cursorInitialY = event.getY(i)
                         dispatchPointerEvent(
                             source = event,
                             pointerIndex = i,
