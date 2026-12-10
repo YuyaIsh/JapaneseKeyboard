@@ -1675,26 +1675,25 @@ class TenKey(context: Context, attributeSet: AttributeSet) :
                 }
 
                 MotionEvent.ACTION_POINTER_UP -> {
-                    if (event.pointerCount == 2) {
-                        if (pressedKey.pointer == event.getPointerId(event.actionIndex)) {
-                            resetLongPressAction()
-                            if (isCursorMode) return true
-                            val gestureType = getGestureType(
-                                event, event.actionIndex
-                            )
-                            Log.d("TenKey: ACTION_POINTER_UP", "called [${pressedKey.key}]")
-                            dispatchResolvedGesture(pressedKey.key, gestureType)
-                            val button = getButtonFromKey(pressedKey.key)
-                            button?.let {
-                                if (it is AppCompatButton) {
-                                    it.isPressed = false
-                                    setTextForMode(it, currentInputMode.value)
-                                }
+                    if (pressedKey.key != Key.NotSelected &&
+                        pressedKey.pointer == event.getPointerId(event.actionIndex)
+                    ) {
+                        resetLongPressAction()
+                        if (isCursorMode) return true
+                        val gestureType = getGestureType(
+                            event, event.actionIndex
+                        )
+                        Log.d("TenKey: ACTION_POINTER_UP", "called [${pressedKey.key}]")
+                        dispatchResolvedGesture(pressedKey.key, gestureType)
+                        val button = getButtonFromKey(pressedKey.key)
+                        button?.let {
+                            if (it is AppCompatButton) {
+                                it.isPressed = false
+                                setTextForMode(it, currentInputMode.value)
                             }
-                            pressedKey = pressedKey.copy(key = Key.NotSelected)
-                            popupWindowActive.hide()
                         }
-                        return false
+                        pressedKey = pressedKey.copy(key = Key.NotSelected)
+                        popupWindowActive.hide()
                     }
                     return false
                 }

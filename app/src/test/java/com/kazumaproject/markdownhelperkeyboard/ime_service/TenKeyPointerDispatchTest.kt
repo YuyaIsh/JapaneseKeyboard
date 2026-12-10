@@ -110,7 +110,7 @@ class TenKeyPointerDispatchTest {
         )
     }
 
-    @Test fun newPointerDoesNotResolveTrackedFingerMissingAfterThreeFingerSequence() {
+    @Test fun liftingTrackedDakutenWithThreePointersCommitsItOnce() {
         val kana = pointer(0, TenKeyR.id.key_2)
         val dakuten = pointer(1, TenKeyR.id.key_small_letter)
         val ignored = pointer(2, TenKeyR.id.key_3)
@@ -119,12 +119,13 @@ class TenKeyPointerDispatchTest {
         touch(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), kana, dakuten)
         touch(MotionEvent.ACTION_POINTER_DOWN or (2 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), kana, dakuten, ignored)
         touch(MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), kana, dakuten, ignored)
+        assertEquals(listOf(GestureType.Tap to Key.KeyKA, GestureType.Tap to Key.KeyDakutenSmall), releases)
         touch(MotionEvent.ACTION_POINTER_UP, kana, ignored)
         touch(MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), ignored, next)
         touch(MotionEvent.ACTION_POINTER_UP or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT), ignored, next)
         touch(MotionEvent.ACTION_UP, ignored)
         assertEquals(
-            listOf(GestureType.Tap to Key.KeyKA, GestureType.Tap to Key.KeyA),
+            listOf(GestureType.Tap to Key.KeyKA, GestureType.Tap to Key.KeyDakutenSmall, GestureType.Tap to Key.KeyA),
             releases
         )
     }
