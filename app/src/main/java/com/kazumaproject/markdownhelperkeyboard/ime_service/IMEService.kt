@@ -13910,6 +13910,10 @@ class IMEService : InputMethodService(), LifecycleOwner, InputConnection,
                 activateSplitView(flickView)
                 if (isKeyboardLayoutEditModeActive()) return
                 if (action == KeyAction.DoNothing) return
+                if (action == KeyAction.Space || action == KeyAction.Convert) {
+                    // Suppression belongs to the previous long-press gesture.
+                    suppressSpaceConvertTapUntilUptimeMillis = 0L
+                }
                 handleKeyPressFeedback(getKeySoundType(action))
             }
 

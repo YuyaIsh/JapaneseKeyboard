@@ -1,11 +1,13 @@
 package com.kazumaproject.custom_keyboard.view
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.Rect
 import android.os.Looper
 import android.view.ContextThemeWrapper
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import androidx.test.core.app.ApplicationProvider
 import com.kazumaproject.custom_keyboard.data.FlickAction
 import com.kazumaproject.custom_keyboard.data.FlickDirection
@@ -16,10 +18,12 @@ import com.kazumaproject.custom_keyboard.data.KeyCharacterCase
 import com.kazumaproject.custom_keyboard.data.KeyData
 import com.kazumaproject.custom_keyboard.data.KeyType
 import com.kazumaproject.custom_keyboard.data.KeyboardLayout
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -155,6 +159,125 @@ class FlickKeyboardViewTouchDispatchTest {
         assertTrue(listener.actions == listOf(KeyAction.Paste))
     }
 
+    @Test
+    fun cursorModeAfterLongPress_usesTouchPositionInsteadOfViewOrigin() {
+        val listener = RecordingKeyboardActionListener()
+        val keyboard = keyboardView(listener)
+        keyboard.setKeyboard(pasteKeyLayout())
+        layoutKeyboard(keyboard)
+        keyboard.dispatchTouch(MotionEvent.ACTION_DOWN, 110f, 60f, 100L, 100L)
+        keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 100f, 60f, 100L, 200L)
+        // IMEService enters cursor mode from the long-press callback, without another DOWN.
+        keyboard.setCursorMode(true)
+        keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 98f, 60f, 100L, 700L)
+        assertTrue(listener.actions.isEmpty())
+        keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 60f, 60f, 100L, 720L)
+        assertTrue(listener.actions == listOf(KeyAction.MoveCursorLeft))
+        keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 100f, 60f, 100L, 740L)
+        assertTrue(listener.actions == listOf(KeyAction.MoveCursorLeft, KeyAction.MoveCursorRight))
+        keyboard.dispatchTouch(MotionEvent.ACTION_CANCEL, 100f, 60f, 100L, 750L)
+    }
+
+    @Test
+    fun cursorModeAfterLongPress_consumesSpaceWhenTrackedFingerLiftsFirst() {
+        verifySpaceCursorRelease(spaceFingerLiftsFirst = true)
+    }
+
+    @Test
+    fun cursorModeAfterLongPress_consumesSpaceWhenOtherFingerLiftsFirst() {
+        verifySpaceCursorRelease(spaceFingerLiftsFirst = false)
+    }
+
+    private fun verifySpaceCursorRelease(spaceFingerLiftsFirst: Boolean) {
+        lateinit var keyboard: FlickKeyboardView
+        val longPresses = mutableListOf<KeyAction>()
+        val longPressReleases = mutableListOf<KeyAction>()
+        val listener = object : RecordingKeyboardActionListener() {
+            override fun onFlickActionLongPress(action: KeyAction) {
+                longPresses += action
+                keyboard.setCursorMode(true)
+            }
+
+            override fun onFlickActionUpAfterLongPress(action: KeyAction, isFlick: Boolean) {
+                longPressReleases += action
+            }
+        }
+        keyboard = keyboardView(listener)
+        keyboard.setKeyboard(
+            KeyboardLayout(
+                keys = listOf(
+                    KeyData(
+                        label = "Space",
+                        row = 0,
+                        column = 0,
+                        isFlickable = true,
+                        action = KeyAction.Space,
+                        keyType = KeyType.CROSS_FLICK,
+                        isSpecialKey = true,
+                        keyId = "space_convert_key"
+                    )
+                ),
+                flickKeyMaps = mapOf(
+                    "space_convert_key" to listOf(
+                        mapOf(FlickDirection.TAP to FlickAction.Action(KeyAction.Space))
+                    )
+                ),
+                columnCount = 2,
+                rowCount = 1
+            )
+        )
+        Robolectric.buildActivity(Activity::class.java).setup().use { activity ->
+            activity.get().setContentView(keyboard, ViewGroup.LayoutParams(240, 120))
+            layoutKeyboard(keyboard)
+            keyboard.dispatchTouch(MotionEvent.ACTION_DOWN, 300f, 60f, 100L, 100L)
+            val secondPointer = 1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT
+            keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_POINTER_DOWN or secondPointer, 110f, 200L)
+            keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_MOVE, 105f, 250L)
+            shadowOf(Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
+            assertEquals(listOf(KeyAction.Space), longPresses)
+            keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_MOVE, 103f, 1300L)
+            assertEquals(emptyList<KeyAction>(), listener.actions)
+            keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_MOVE, 65f, 1320L)
+            val liftedPointer = if (spaceFingerLiftsFirst) secondPointer else 0
+            keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_POINTER_UP or liftedPointer, 65f, 1340L)
+            val expected = if (spaceFingerLiftsFirst) {
+                keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 300f, 60f, 100L, 1360L)
+                keyboard.dispatchTouch(MotionEvent.ACTION_UP, 300f, 60f, 100L, 1380L)
+                listOf(KeyAction.MoveCursorLeft)
+            } else {
+                keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 105f, 60f, 200L, 1360L, pointerId = 1)
+                keyboard.dispatchTouch(MotionEvent.ACTION_UP, 105f, 60f, 200L, 1380L, pointerId = 1)
+                listOf(KeyAction.MoveCursorLeft, KeyAction.MoveCursorRight)
+            }
+            assertEquals(expected, listener.actions)
+            assertTrue(longPressReleases.isEmpty())
+
+            keyboard.dispatchTouch(MotionEvent.ACTION_DOWN, 100f, 60f, 1400L, 1400L)
+            keyboard.dispatchTouch(MotionEvent.ACTION_UP, 100f, 60f, 1400L, 1420L)
+            assertEquals(expected + KeyAction.Space, listener.actions)
+        }
+    }
+
+    private fun FlickKeyboardView.dispatchTwoFingerTouch(action: Int, secondX: Float, time: Long) {
+        val pointers = Array(2) { index ->
+            MotionEvent.PointerProperties().apply {
+                id = index
+                toolType = MotionEvent.TOOL_TYPE_FINGER
+            }
+        }
+        val positions = arrayOf(300f, secondX).map { position ->
+            MotionEvent.PointerCoords().apply {
+                x = position
+                y = 60f
+            }
+        }.toTypedArray()
+        val event = MotionEvent.obtain(
+            100L, time, action, 2, pointers, positions, 0, 0, 1f, 1f, 0, 0, 0, 0
+        )
+        onTouchEvent(event)
+        event.recycle()
+    }
+
     private fun keyboardView(
         listener: FlickKeyboardView.OnKeyboardActionListener
     ): FlickKeyboardView {
@@ -248,9 +371,21 @@ class FlickKeyboardViewTouchDispatchTest {
         x: Float,
         y: Float,
         downTime: Long,
-        eventTime: Long
+        eventTime: Long,
+        pointerId: Int = 0
     ) {
-        val event = MotionEvent.obtain(downTime, eventTime, action, x, y, 0)
+        val pointer = MotionEvent.PointerProperties().apply {
+            id = pointerId
+            toolType = MotionEvent.TOOL_TYPE_FINGER
+        }
+        val position = MotionEvent.PointerCoords().apply {
+            this.x = x
+            this.y = y
+        }
+        val event = MotionEvent.obtain(
+            downTime, eventTime, action, 1, arrayOf(pointer), arrayOf(position),
+            0, 0, 1f, 1f, 0, 0, 0, 0
+        )
         onTouchEvent(event)
         event.recycle()
     }
@@ -259,7 +394,7 @@ class FlickKeyboardViewTouchDispatchTest {
 
     private fun View.centerY(): Float = top + height / 2f
 
-    private class RecordingKeyboardActionListener(
+    private open class RecordingKeyboardActionListener(
         private val afterAction: (KeyAction) -> Unit = {}
     ) : FlickKeyboardView.OnKeyboardActionListener {
         val actions = mutableListOf<KeyAction>()

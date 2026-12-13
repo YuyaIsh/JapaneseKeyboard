@@ -3136,9 +3136,13 @@ class FlickKeyboardView @JvmOverloads constructor(
                 }
 
                 MotionEvent.ACTION_MOVE -> {
+                    val cursorPointerIndex = motionTargets.keys.firstOrNull()
+                        ?.let(event::findPointerIndex) ?: 0
+                    if (cursorPointerIndex == -1) return true
+
                     val threshold = 30f
-                    val currentX = event.x
-                    val currentY = event.y
+                    val currentX = event.getX(cursorPointerIndex)
+                    val currentY = event.getY(cursorPointerIndex)
 
                     val dx = currentX - cursorInitialX
                     val dy = currentY - cursorInitialY
@@ -3159,16 +3163,15 @@ class FlickKeyboardView @JvmOverloads constructor(
                     return true
                 }
 
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    val actionToDispatch =
-                        if (event.actionMasked == MotionEvent.ACTION_UP) {
-                            MotionEvent.ACTION_UP
-                        } else {
-                            MotionEvent.ACTION_CANCEL
-                        }
+                MotionEvent.ACTION_POINTER_DOWN -> return true
 
-                    dispatchEndEventToTrackedTargets(event, actionToDispatch)
-
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (action == MotionEvent.ACTION_POINTER_UP && pointerId !in motionTargets) {
+                        return true
+                    }
+                    // Cursor mode consumed this gesture. Cancel the underlying key so its
+                    // release cannot commit a space or conversion.
+                    cancelCursorKeyGesture(event)
                     if (event.actionMasked == MotionEvent.ACTION_CANCEL) {
                         listener?.onLongPressActionCanceled(KeyAction.Cancel)
                     }
@@ -3187,6 +3190,9 @@ class FlickKeyboardView @JvmOverloads constructor(
 
         when (action) {
             MotionEvent.ACTION_DOWN -> {
+                // A long-press callback can enable cursor mode without another DOWN.
+                cursorInitialX = event.x
+                cursorInitialY = event.y
                 motionTargets.clear()
                 pointerDownTime.clear()
 
@@ -3272,6 +3278,8 @@ class FlickKeyboardView @JvmOverloads constructor(
 
                 targetView?.let { target ->
                     motionTargets[newPointerId] = target
+                    cursorInitialX = event.getX(pointerIndex)
+                    cursorInitialY = event.getY(pointerIndex)
                     dispatchPointerEvent(
                         source = event,
                         pointerIndex = pointerIndex,
@@ -3290,6 +3298,8 @@ class FlickKeyboardView @JvmOverloads constructor(
                     val downTime = pointerDownTime[pId]
 
                     if (target != null && downTime != null) {
+                        cursorInitialX = event.getX(i)
+                        cursorInitialY = event.getY(i)
                         dispatchPointerEvent(
                             source = event,
                             pointerIndex = i,
@@ -3432,10 +3442,7 @@ class FlickKeyboardView @JvmOverloads constructor(
         return (dp * resources.displayMetrics.density).toInt()
     }
 
-    private fun dispatchEndEventToTrackedTargets(
-        sourceEvent: MotionEvent,
-        actionToDispatch: Int
-    ) {
+    private fun cancelCursorKeyGesture(sourceEvent: MotionEvent) {
         motionTargets.forEach { (trackedPointerId, target) ->
             val trackedPointerIndex = sourceEvent.findPointerIndex(trackedPointerId)
             if (trackedPointerIndex == -1) {
@@ -3450,7 +3457,7 @@ class FlickKeyboardView @JvmOverloads constructor(
                 source = sourceEvent,
                 pointerIndex = trackedPointerIndex,
                 target = target,
-                action = actionToDispatch,
+                action = MotionEvent.ACTION_CANCEL,
                 downTime = downTime
             )
         }
