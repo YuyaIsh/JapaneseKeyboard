@@ -179,13 +179,27 @@ class FlickKeyboardViewTouchDispatchTest {
     }
 
     @Test
-    fun cursorModeAfterLongPress_followsFingerThatStartedKeyGesture() {
+    fun cursorModeAfterLongPress_consumesSpaceWhenTrackedFingerLiftsFirst() {
+        verifySpaceCursorRelease(spaceFingerLiftsFirst = true)
+    }
+
+    @Test
+    fun cursorModeAfterLongPress_consumesSpaceWhenOtherFingerLiftsFirst() {
+        verifySpaceCursorRelease(spaceFingerLiftsFirst = false)
+    }
+
+    private fun verifySpaceCursorRelease(spaceFingerLiftsFirst: Boolean) {
         lateinit var keyboard: FlickKeyboardView
         val longPresses = mutableListOf<KeyAction>()
+        val longPressReleases = mutableListOf<KeyAction>()
         val listener = object : RecordingKeyboardActionListener() {
-            override fun onActionLongPress(action: KeyAction) {
+            override fun onFlickActionLongPress(action: KeyAction) {
                 longPresses += action
                 keyboard.setCursorMode(true)
+            }
+
+            override fun onFlickActionUpAfterLongPress(action: KeyAction, isFlick: Boolean) {
+                longPressReleases += action
             }
         }
         keyboard = keyboardView(listener)
@@ -196,12 +210,18 @@ class FlickKeyboardViewTouchDispatchTest {
                         label = "Space",
                         row = 0,
                         column = 0,
-                        isFlickable = false,
+                        isFlickable = true,
                         action = KeyAction.Space,
-                        keyType = KeyType.NORMAL
+                        keyType = KeyType.CROSS_FLICK,
+                        isSpecialKey = true,
+                        keyId = "space_convert_key"
                     )
                 ),
-                flickKeyMaps = emptyMap(),
+                flickKeyMaps = mapOf(
+                    "space_convert_key" to listOf(
+                        mapOf(FlickDirection.TAP to FlickAction.Action(KeyAction.Space))
+                    )
+                ),
                 columnCount = 2,
                 rowCount = 1
             )
@@ -218,10 +238,23 @@ class FlickKeyboardViewTouchDispatchTest {
             keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_MOVE, 103f, 1300L)
             assertEquals(emptyList<KeyAction>(), listener.actions)
             keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_MOVE, 65f, 1320L)
-            keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_POINTER_UP or secondPointer, 65f, 1340L)
-            keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 300f, 60f, 100L, 1360L)
-            assertEquals(listOf(KeyAction.MoveCursorLeft), listener.actions)
-            keyboard.dispatchTouch(MotionEvent.ACTION_UP, 300f, 60f, 100L, 1380L)
+            val liftedPointer = if (spaceFingerLiftsFirst) secondPointer else 0
+            keyboard.dispatchTwoFingerTouch(MotionEvent.ACTION_POINTER_UP or liftedPointer, 65f, 1340L)
+            val expected = if (spaceFingerLiftsFirst) {
+                keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 300f, 60f, 100L, 1360L)
+                keyboard.dispatchTouch(MotionEvent.ACTION_UP, 300f, 60f, 100L, 1380L)
+                listOf(KeyAction.MoveCursorLeft)
+            } else {
+                keyboard.dispatchTouch(MotionEvent.ACTION_MOVE, 105f, 60f, 200L, 1360L, pointerId = 1)
+                keyboard.dispatchTouch(MotionEvent.ACTION_UP, 105f, 60f, 200L, 1380L, pointerId = 1)
+                listOf(KeyAction.MoveCursorLeft, KeyAction.MoveCursorRight)
+            }
+            assertEquals(expected, listener.actions)
+            assertTrue(longPressReleases.isEmpty())
+
+            keyboard.dispatchTouch(MotionEvent.ACTION_DOWN, 100f, 60f, 1400L, 1400L)
+            keyboard.dispatchTouch(MotionEvent.ACTION_UP, 100f, 60f, 1400L, 1420L)
+            assertEquals(expected + KeyAction.Space, listener.actions)
         }
     }
 
@@ -338,9 +371,21 @@ class FlickKeyboardViewTouchDispatchTest {
         x: Float,
         y: Float,
         downTime: Long,
-        eventTime: Long
+        eventTime: Long,
+        pointerId: Int = 0
     ) {
-        val event = MotionEvent.obtain(downTime, eventTime, action, x, y, 0)
+        val pointer = MotionEvent.PointerProperties().apply {
+            id = pointerId
+            toolType = MotionEvent.TOOL_TYPE_FINGER
+        }
+        val position = MotionEvent.PointerCoords().apply {
+            this.x = x
+            this.y = y
+        }
+        val event = MotionEvent.obtain(
+            downTime, eventTime, action, 1, arrayOf(pointer), arrayOf(position),
+            0, 0, 1f, 1f, 0, 0, 0, 0
+        )
         onTouchEvent(event)
         event.recycle()
     }

@@ -3106,15 +3106,9 @@ class FlickKeyboardView @JvmOverloads constructor(
                     if (action == MotionEvent.ACTION_POINTER_UP && pointerId !in motionTargets) {
                         return true
                     }
-                    val actionToDispatch =
-                        if (action == MotionEvent.ACTION_CANCEL) {
-                            MotionEvent.ACTION_CANCEL
-                        } else {
-                            MotionEvent.ACTION_UP
-                        }
-
-                    dispatchEndEventToTrackedTargets(event, actionToDispatch)
-
+                    // Cursor mode consumed this gesture. Cancel the underlying key so its
+                    // release cannot commit a space or conversion.
+                    cancelCursorKeyGesture(event)
                     if (event.actionMasked == MotionEvent.ACTION_CANCEL) {
                         listener?.onLongPressActionCanceled(KeyAction.Cancel)
                     }
@@ -3385,10 +3379,7 @@ class FlickKeyboardView @JvmOverloads constructor(
         return (dp * resources.displayMetrics.density).toInt()
     }
 
-    private fun dispatchEndEventToTrackedTargets(
-        sourceEvent: MotionEvent,
-        actionToDispatch: Int
-    ) {
+    private fun cancelCursorKeyGesture(sourceEvent: MotionEvent) {
         motionTargets.forEach { (trackedPointerId, target) ->
             val trackedPointerIndex = sourceEvent.findPointerIndex(trackedPointerId)
             if (trackedPointerIndex == -1) {
@@ -3403,7 +3394,7 @@ class FlickKeyboardView @JvmOverloads constructor(
                 source = sourceEvent,
                 pointerIndex = trackedPointerIndex,
                 target = target,
-                action = actionToDispatch,
+                action = MotionEvent.ACTION_CANCEL,
                 downTime = downTime
             )
         }
